@@ -50,17 +50,75 @@ footer {
 </head>
 <body>
 <header>PEMUDASEDERHANAVIDEO</header>
+
 <main>
-<h2>Selamat Datang!</h2>
-<div class="box">
-<h3>Video Terbaru</h3>
-<p>Website video resmi kami.</p>
-<p>Video akan segera hadir.</p>
-</div>
+  <h2>Selamat Datang!</h2>
+
+  <div class="box">
+    <h3>Upload Video</h3>
+    <p>Pilih video yang ingin kamu unggah.</p>
+
+    <input type="file" id="videoFile" accept="video/*">
+
+    <br>
+    <button id="uploadBtn" onclick="uploadVideo()">
+      UPLOAD VIDEO
+    </button>
+
+    <p id="status"></p>
+  </div>
+
+  <div class="box">
+    <h3>Video Terbaru</h3>
+    <video id="videoPlayer" controls
+      style="width:100%;display:none;border-radius:10px;">
+    </video>
+  </div>
 </main>
+
 <footer>© 2026 PemudaSederhanaVideo</footer>
 <script>
 const API_URL = "https://pemudadesa-video.mentahanepep89.workers.dev";
+ 
+async function uploadVideo() {
+  const file = document.getElementById("videoFile").files[0];
+  const status = document.getElementById("status");
+  const player = document.getElementById("videoPlayer");
+  const button = document.getElementById("uploadBtn");
+
+  if (!file) {
+    status.textContent = "Pilih video terlebih dahulu!";
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  button.disabled = true;
+  status.textContent = "Sedang mengunggah video...";
+
+  try {
+    const response = await fetch(API_URL + "/upload", {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success") {
+      throw new Error(result.message || "Upload gagal");
+    }
+
+    player.src = result.video_url;
+    player.style.display = "block";
+    status.textContent = "Video berhasil diunggah!";
+  } catch (error) {
+    status.textContent = "Gagal: " + error.message;
+  }
+
+  button.disabled = false;
+}
+ 
 </script>
 </body>
 </html>
