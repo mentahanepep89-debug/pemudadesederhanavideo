@@ -118,7 +118,47 @@ async function uploadVideo() {
 
   button.disabled = false;
 }
- 
+ async function loadVideos() {
+  const container = document.getElementById("videoList");
+
+  try {
+    const response = await fetch(API_URL + "/videos");
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success") {
+      throw new Error("Gagal mengambil daftar video");
+    }
+
+    container.innerHTML = "";
+
+    if (result.videos.length === 0) {
+      container.textContent = "Belum ada video.";
+      return;
+    }
+
+    result.videos.forEach(video => {
+      const box = document.createElement("div");
+      box.className = "box";
+
+      const title = document.createElement("h3");
+      title.textContent = video.title || "Video terbaru";
+
+      const player = document.createElement("video");
+      player.src = video.video_url;
+      player.controls = true;
+      player.style.width = "100%";
+
+      box.appendChild(title);
+      box.appendChild(player);
+      container.appendChild(box);
+    });
+
+  } catch (error) {
+    container.textContent = "Gagal memuat video: " + error.message;
+  }
+}
+
+loadVideos();
 </script>
 </body>
 </html>
