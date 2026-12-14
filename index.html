@@ -214,6 +214,7 @@ box.dataset.category = video.category || "lainnya";
 
       const player = document.createElement("video");
       player.src = video.video_url;
+      player.poster = video.thumbnail_url || "";
       player.controls = true;
       player.style.width = "100%";
 
