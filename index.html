@@ -234,9 +234,40 @@ description.textContent = video.description || "";
       player.poster = video.thumbnail_url || video.video_url.replace("/upload/", "/upload/so_2/").replace(/\.[^/.]+$/, ".jpg");
       player.controls = true;
       player.style.width = "100%";
+const viewsText = document.createElement("p");
+viewsText.textContent = "👁️ " + (video.views || 0) + " views";
 
+let viewCounted = false;
+
+player.addEventListener("play", async () => {
+  if (viewCounted) return;
+  viewCounted = true;
+
+  try {
+    const viewResponse = await fetch(API_URL + "/view", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        public_id: video.public_id
+      })
+    });
+
+    const viewResult = await viewResponse.json();
+
+    if (viewResponse.ok && viewResult.status === "success") {
+      viewsText.textContent = "👁️ " + viewResult.views + " views";
+    } else {
+      viewCounted = false;
+    }
+  } catch (error) {
+    viewCounted = false;
+  }
+});
       box.appendChild(title);
       box.appendChild(description);
+      box.appendChild(viewsText);
       box.appendChild(player);
       const deleteButton = document.createElement("button");
 deleteButton.textContent = "Hapus Video";
