@@ -226,7 +226,9 @@ box.dataset.category = video.category || "lainnya";
       
       const title = document.createElement("h3");
       title.textContent = video.title || "Video terbaru";
-
+const description = document.createElement("p");
+description.textContent = video.description || "";
+      
       const player = document.createElement("video");
       player.src = video.video_url;
       player.poster = video.thumbnail_url || "";
@@ -234,6 +236,7 @@ box.dataset.category = video.category || "lainnya";
       player.style.width = "100%";
 
       box.appendChild(title);
+      box.appendChild(description);
       box.appendChild(player);
       container.appendChild(box);
     });
