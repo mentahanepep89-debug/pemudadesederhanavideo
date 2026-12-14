@@ -238,6 +238,36 @@ description.textContent = video.description || "";
       box.appendChild(title);
       box.appendChild(description);
       box.appendChild(player);
+      const deleteButton = document.createElement("button");
+deleteButton.textContent = "Hapus Video";
+deleteButton.onclick = async () => {
+  const password = prompt("Masukkan password admin:");
+  if (!password) return;
+
+  if (!confirm("Yakin ingin menghapus video ini?")) return;
+
+  try {
+    const response = await fetch(API_URL + "/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Password": password
+      },
+      body: JSON.stringify({ public_id: video.public_id })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) throw new Error(result.message);
+
+    alert("Video berhasil dihapus!");
+    loadVideos();
+  } catch (error) {
+    alert("Gagal menghapus: " + error.message);
+  }
+};
+
+box.appendChild(deleteButton);
       container.appendChild(box);
     });
 
