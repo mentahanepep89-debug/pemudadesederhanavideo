@@ -207,9 +207,10 @@ result.videos.forEach(video => {
   box.appendChild(player);
   container.appendChild(box);
 });
-
-
-
+    } catch (error) {
+    container.textContent = "Gagal memuat video: " + error.message;
+  }
+}
 loadVideos();
   function searchVideos() {
   const keyword = document
