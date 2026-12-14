@@ -225,8 +225,8 @@ async function uploadVideo() {
   const formData = new FormData();
   formData.append("file", file);
   formData.append("title", document.getElementById("videoTitle").value);
-formData.append("description", document.getElementById("videoDescription").value)
-formData.append("category", document.getElementById("videoCategory").value);
+  formData.append("description", document.getElementById("videoDescription").value)
+  formData.append("category", document.getElementById("videoCategory").value);
   button.disabled = true;
   status.textContent = "Sedang mengunggah video...";
 
@@ -244,9 +244,14 @@ formData.append("category", document.getElementById("videoCategory").value);
 
     player.src = result.video_url;
     player.style.display = "block";
-    status.textContent = "Video berhasil diunggah!";
-    await loadVideos();
-filterVideos();
+   status.textContent = "Video berhasil diunggah!";
+
+document.getElementById("videoFile").value = "";
+document.getElementById("videoTitle").value = "";
+document.getElementById("videoDescription").value = "";
+
+await loadVideos();
+filterVideos(); 
   } catch (error) {
     status.textContent = "Gagal: " + error.message;
   }
