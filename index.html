@@ -117,6 +117,19 @@ footer {
     <p>Pilih video yang ingin kamu unggah.</p>
 
     <input type="file" id="videoFile" accept="video/*">
+    <br>
+<input
+  type="text"
+  id="videoTitle"
+  placeholder="Masukkan judul video..."
+  style="width:90%;"
+>
+<br>
+<textarea
+  id="videoDescription"
+  placeholder="Masukkan deskripsi video..."
+  style="width:90%;padding:12px;border-radius:8px;"
+></textarea>
 <br>
 <select id="videoCategory" style="width:90%;padding:12px;border-radius:8px;">
   <option value="hiburan">Hiburan</option>
@@ -158,6 +171,8 @@ async function uploadVideo() {
 
   const formData = new FormData();
   formData.append("file", file);
+  formData.append("title", document.getElementById("videoTitle").value);
+formData.append("description", document.getElementById("videoDescription").value)
 formData.append("category", document.getElementById("videoCategory").value);
   button.disabled = true;
   status.textContent = "Sedang mengunggah video...";
