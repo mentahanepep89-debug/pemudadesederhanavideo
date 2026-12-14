@@ -231,7 +231,7 @@ description.textContent = video.description || "";
       
       const player = document.createElement("video");
       player.src = video.video_url;
-      player.poster = video.thumbnail_url || "";
+      player.poster = video.thumbnail_url || video.video_url.replace("/upload/", "/upload/so_2/").replace(/\.[^/.]+$/, ".jpg");
       player.controls = true;
       player.style.width = "100%";
 
