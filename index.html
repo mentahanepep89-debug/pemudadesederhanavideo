@@ -146,12 +146,19 @@ footer {
   </div>
 
   <div class="box">
-    <h3>Video Terbaru</h3>
-    <div id="videoList"></div>
-    <video id="videoPlayer" controls
-      style="width:100%;display:none;border-radius:10px;">
-    </video>
-  </div>
+  <h3>Daftar Video</h3>
+
+  <select id="sortVideos" onchange="sortVideoList()" style="width:90%;padding:12px;border-radius:8px;">
+    <option value="terbaru">Video Terbaru</option>
+    <option value="terpopuler">Video Terpopuler</option>
+  </select>
+
+  <div id="videoList"></div>
+
+  <video id="videoPlayer" controls
+    style="width:100%;display:none;border-radius:10px;">
+  </video>
+</div>
 </main>
 
 <footer>© 2026 PemudaSederhanaVideo</footer>
@@ -219,7 +226,13 @@ async function loadVideos() {
       return;
     }
 
-    result.videos.forEach(video => {
+    const sortedVideos = [...result.videos];
+
+if (document.getElementById("sortVideos").value === "terpopuler") {
+  sortedVideos.sort((a, b) => (b.views || 0) - (a.views || 0));
+}
+
+sortedVideos.forEach(video => {
       const box = document.createElement("div");
       box.className = "box";
 box.dataset.category = video.category || "lainnya";
@@ -331,7 +344,10 @@ loadVideos();
     box.style.display = matchesTitle && matchesCategory ? "" : "none";
   });
 }
-
+function sortVideoList() {
+  loadVideos();
+}
+  
 function searchVideos() {
   filterVideos();
 }
