@@ -166,7 +166,8 @@ async function uploadVideo() {
 
   button.disabled = false;
 }
- async function loadVideos() {
+ 
+async function loadVideos() {
   const container = document.getElementById("videoList");
 
   try {
@@ -184,33 +185,28 @@ async function uploadVideo() {
       return;
     }
 
-result.videos.forEach(video => {
-  const box = document.createElement("div");
-  box.className = "box";
+    result.videos.forEach(video => {
+      const box = document.createElement("div");
+      box.className = "box";
 
-  const title = document.createElement("h3");
-  title.textContent = video.title || "Video terbaru";
+      const title = document.createElement("h3");
+      title.textContent = video.title || "Video terbaru";
 
-  const player = document.createElement("video");
-  player.src = video.video_url;
-  player.controls = true;
-  player.preload = "metadata";
-  player.style.width = "100%";
+      const player = document.createElement("video");
+      player.src = video.video_url;
+      player.controls = true;
+      player.style.width = "100%";
 
-  const thumbnailUrl = video.video_url
-    .replace("/video/upload/", "/video/upload/so_0,f_jpg/")
-    .replace(/\.(mp4|webm|mov|m4v)(\?.*)?$/i, ".jpg");
+      box.appendChild(title);
+      box.appendChild(player);
+      container.appendChild(box);
+    });
 
-  player.poster = thumbnailUrl;
-
-  box.appendChild(title);
-  box.appendChild(player);
-  container.appendChild(box);
-});
-    } catch (error) {
+  } catch (error) {
     container.textContent = "Gagal memuat video: " + error.message;
   }
 }
+
 loadVideos();
   function searchVideos() {
   const keyword = document
