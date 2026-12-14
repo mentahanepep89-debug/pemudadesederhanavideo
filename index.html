@@ -228,7 +228,16 @@ box.dataset.category = video.category || "lainnya";
       title.textContent = video.title || "Video terbaru";
 const description = document.createElement("p");
 description.textContent = video.description || "";
-      
+      const detailButton = document.createElement("button");
+detailButton.textContent = "Lihat Detail";
+
+detailButton.onclick = () => {
+  alert(
+    "Judul: " + (video.title || "Video terbaru") +
+    "\n\nDeskripsi: " + (video.description || "Tidak ada deskripsi") +
+    "\n\nViews: " + (video.views || 0)
+  );
+};
       const player = document.createElement("video");
       player.src = video.video_url;
       player.poster = video.thumbnail_url || video.video_url.replace("/upload/", "/upload/so_2/").replace(/\.[^/.]+$/, ".jpg");
@@ -267,6 +276,7 @@ player.addEventListener("play", async () => {
 });
       box.appendChild(title);
       box.appendChild(description);
+      box.appendChild(detailButton);
       box.appendChild(viewsText);
       box.appendChild(player);
       const deleteButton = document.createElement("button");
