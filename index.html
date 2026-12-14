@@ -210,14 +210,20 @@ loadVideos();
   function searchVideos() {
   const keyword = document
     .getElementById("searchVideo")
-    .value.toLowerCase();
+    .value.toLowerCase()
+    .trim();
 
   const boxes = document.querySelectorAll("#videoList .box");
 
   boxes.forEach(box => {
-    const title = box.querySelector("h3").textContent.toLowerCase();
+    const title = box.querySelector("h3");
 
-    box.style.display = title.includes(keyword) ? "block" : "none";
+    if (!title) return;
+
+    box.style.display =
+      title.textContent.toLowerCase().includes(keyword)
+        ? ""
+        : "none";
   });
 }
 </script>
