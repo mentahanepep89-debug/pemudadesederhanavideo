@@ -220,7 +220,7 @@ async function loadVideos() {
     }
 
     container.innerHTML = "";
-
+document.getElementById("totalVideos").textContent = result.videos.length;
     if (result.videos.length === 0) {
       container.textContent = "Belum ada video.";
       return;
