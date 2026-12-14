@@ -177,6 +177,8 @@ formData.append("category", document.getElementById("videoCategory").value);
     player.src = result.video_url;
     player.style.display = "block";
     status.textContent = "Video berhasil diunggah!";
+    await loadVideos();
+filterVideos();
   } catch (error) {
     status.textContent = "Gagal: " + error.message;
   }
@@ -205,7 +207,8 @@ async function loadVideos() {
     result.videos.forEach(video => {
       const box = document.createElement("div");
       box.className = "box";
-
+box.dataset.category = video.category || "lainnya";
+      
       const title = document.createElement("h3");
       title.textContent = video.title || "Video terbaru";
 
@@ -225,24 +228,26 @@ async function loadVideos() {
 }
 
 loadVideos();
-  function searchVideos() {
-  const keyword = document
-    .getElementById("searchVideo")
-    .value.toLowerCase()
-    .trim();
-
+  function filterVideos() {
+  const keyword = document.getElementById("searchVideo").value.toLowerCase().trim();
+  const category = document.getElementById("categoryFilter").value;
   const boxes = document.querySelectorAll("#videoList .box");
 
   boxes.forEach(box => {
     const title = box.querySelector("h3");
+    const matchesTitle = title.textContent.toLowerCase().includes(keyword);
+    const matchesCategory = category === "semua" || box.dataset.category === category;
 
-    if (!title) return;
-
-    box.style.display =
-      title.textContent.toLowerCase().includes(keyword)
-        ? ""
-        : "none";
+    box.style.display = matchesTitle && matchesCategory ? "" : "none";
   });
+}
+
+function searchVideos() {
+  filterVideos();
+}
+
+function filterCategory() {
+  filterVideos();
 }
 </script>
 </body>
