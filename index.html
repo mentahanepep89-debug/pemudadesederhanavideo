@@ -12,44 +12,43 @@
 
 body {
   margin: 0;
-  background: #eef4fb;
-  color: #172b4d;
+  background: #0d1117;
+  color: #e6edf3;
   font-family: Arial, sans-serif;
 }
 
 header {
-  background: linear-gradient(135deg, #0756b8, #1688e8);
-  padding: 28px 12px;
+  background: #161b22;
+  padding: 25px 12px;
   text-align: center;
   font-size: 25px;
   font-weight: bold;
-  color: white;
-  box-shadow: 0 4px 15px #b7cce5;
+  color: #58a6ff;
+  border-bottom: 1px solid #30363d;
 }
 
 main {
-  max-width: 900px;
+  max-width: 1100px;
   margin: auto;
-  padding: 18px;
+  padding: 20px;
 }
 
 h2 {
-  color: #123d70;
+  color: #e6edf3;
   text-align: center;
 }
 
 .box {
-  background: white;
+  background: #161b22;
   padding: 20px;
   margin-bottom: 20px;
-  border: 1px solid #dce8f5;
-  border-radius: 16px;
+  border: 1px solid #30363d;
+  border-radius: 14px;
   text-align: center;
-  box-shadow: 0 5px 18px rgba(30, 80, 130, 0.08);
 }
 
 .box h3 {
-  color: #0865c5;
+  color: #58a6ff;
   margin-top: 0;
 }
 
@@ -61,18 +60,18 @@ input, button, select, textarea {
 input, select, textarea {
   padding: 13px;
   margin-top: 12px;
-  border: 1px solid #cbdced;
-  border-radius: 10px;
-  background: #f8fbff;
-  color: #172b4d;
+  border: 1px solid #30363d;
+  border-radius: 9px;
+  background: #0d1117;
+  color: #e6edf3;
 }
 
 button {
-  padding: 13px 17px;
+  padding: 12px 17px;
   margin-top: 12px;
-  border-radius: 10px;
+  border-radius: 9px;
   border: none;
-  background: #0875d1;
+  background: #238636;
   color: white;
   font-weight: bold;
   cursor: pointer;
@@ -80,7 +79,7 @@ button {
 }
 
 button:hover {
-  background: #0756a5;
+  background: #2ea043;
 }
 
 button:disabled {
@@ -95,15 +94,16 @@ video {
   margin-top: 10px;
 }
 
+#videoList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
 #videoList .box {
   text-align: left;
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#videoList .box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 25px rgba(30, 100, 180, 0.15);
+  margin-bottom: 0;
 }
 
 #videoList .box h3 {
@@ -112,7 +112,7 @@ video {
 
 #videoList .box p {
   line-height: 1.6;
-  color: #526984;
+  color: #8b949e;
 }
 
 #videoList button {
@@ -121,93 +121,350 @@ video {
 
 footer {
   text-align: center;
-  color: #64809f;
+  color: #8b949e;
   padding: 30px;
-  background: white;
-  border-top: 1px solid #dce8f5;
+  background: #161b22;
+  border-top: 1px solid #30363d;
 }
 
+@media (max-width: 800px) {
+  #videoList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  #videoList {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 12px;
+  }
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: #010409;
+  border-right: 1px solid #30363d;
+  padding: 24px 16px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #58a6ff;
+  margin-bottom: 35px;
+}
+
+.logo span {
+  color: white;
+}
+
+.menu-title {
+  color: #8b949e;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.menu a {
+  display: block;
+  color: #c9d1d9;
+  text-decoration: none;
+  padding: 13px;
+  margin: 5px 0;
+  border-radius: 8px;
+}
+
+.menu a:hover {
+  background: #161b22;
+  color: #58a6ff;
+}
+
+.sidebar-stat {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 30px;
+}
+
+.sidebar-footer {
+  color: #8b949e;
+  font-size: 11px;
+  margin-top: auto;
+}
+
+.content {
+  width: calc(100% - 240px);
+  margin-left: 240px;
+}
+
+.topbar {
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.topbar input {
+  width: 260px;
+  margin: 0;
+}
+
+.hero {
+  background: linear-gradient(120deg, #123c75, #1769aa);
+  padding: 35px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 28px;
+}
+
+.hero p {
+  color: #dbeafe;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card,
+.panel {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.stat-card h2 {
+  color: #58a6ff;
+}
+
+.panel {
+  text-align: left;
+}
+
+.panel input,
+.panel textarea,
+.panel select {
+  display: block;
+  width: 100%;
+}
+
+.panel textarea {
+  min-height: 90px;
+}
+
+.video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.video-heading h2 {
+  text-align: left;
+}
+
+.video-heading select {
+  max-width: 190px;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 12px;
+  }
+
+  .logo {
+    margin: 5px 0 12px;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .menu a {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .menu-title,
+  .sidebar-stat,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .app {
+    display: block;
+  }
+
+  .content {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar input {
+    width: 100%;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+  }
 </style>
 </head>
 <body>
-<header>PEMUDASEDERHANAVIDEO</header>
 
-<main>
-  <h2>Selamat Datang!</h2>
-  <div class="box">
-  <h3>Total Video</h3>
-  <h2 id="totalVideos">0</h2>
-</div>
-<div class="box">
-  <input
-    type="text"
-    id="searchVideo"
-    placeholder="Cari video..."
-    oninput="searchVideos()"
-    style="width:90%;"
-  >
-</div>
-  <div class="box">
-  <h3>Kategori Video</h3>
-  <select id="categoryFilter" onchange="filterCategory()" style="width:90%;padding:12px;border-radius:8px;">
-    <option value="semua">Semua Video</option>
-    <option value="hiburan">Hiburan</option>
-    <option value="musik">Musik</option>
-    <option value="edukasi">Edukasi</option>
-    <option value="lainnya">Lainnya</option>
-  </select>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">▶ Pemuda<span>Video</span></div>
+
+    <p class="menu-title">MENU UTAMA</p>
+    <nav class="menu">
+      <a href="#beranda">⌂ Beranda</a>
+      <a href="#upload">＋ Upload Video</a>
+      <a href="#kategori">▦ Kategori</a>
+      <a href="#daftar">▶ Daftar Video</a>
+    </nav>
+
+    <div class="sidebar-stat">
+      <p>Total Video</p>
+      <h2 id="sidebarTotal">0</h2>
+    </div>
+
+    <div class="sidebar-footer">
+      © 2026 PemudaSederhanaVideo
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <strong>PEMUDASEDERHANAVIDEO</strong>
+      <input
+        type="text"
+        id="searchVideo"
+        placeholder="Cari video..."
+        oninput="searchVideos()"
+      >
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <p>SELAMAT DATANG</p>
+        <h1>Temukan Video Favoritmu</h1>
+        <p>Tempat berbagi dan menikmati berbagai video.</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <p>Total Video</p>
+          <h2 id="totalVideos">0</h2>
+        </div>
+        <div class="stat-card">
+          <p>Status Website</p>
+          <h2>Aktif</h2>
+        </div>
+      </section>
+
+      <section class="panel" id="upload">
+        <h2>＋ Upload Video</h2>
+        <p>Pilih video yang ingin kamu unggah.</p>
+
+        <input type="file" id="videoFile" accept="video/*">
+
+        <input
+          type="text"
+          id="videoTitle"
+          placeholder="Masukkan judul video..."
+        >
+
+        <textarea
+          id="videoDescription"
+          placeholder="Masukkan deskripsi video..."
+        ></textarea>
+
+        <select id="videoCategory">
+          <option value="hiburan">Hiburan</option>
+          <option value="musik">Musik</option>
+          <option value="edukasi">Edukasi</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+
+        <button id="uploadBtn" onclick="uploadVideo()">
+          UPLOAD VIDEO
+        </button>
+
+        <p id="status"></p>
+      </section>
+
+      <section class="panel" id="kategori">
+        <h2>Kategori Video</h2>
+        <select id="categoryFilter" onchange="filterCategory()">
+          <option value="semua">Semua Video</option>
+          <option value="hiburan">Hiburan</option>
+          <option value="musik">Musik</option>
+          <option value="edukasi">Edukasi</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+      </section>
+
+      <section class="video-section" id="daftar">
+        <div class="video-heading">
+          <h2>Daftar Video</h2>
+          <select id="sortVideos" onchange="sortVideoList()">
+            <option value="terbaru">Video Terbaru</option>
+            <option value="terpopuler">Video Terpopuler</option>
+          </select>
+        </div>
+
+        <div id="videoList"></div>
+
+        <video id="videoPlayer" controls
+          style="width:100%;display:none;border-radius:10px;">
+        </video>
+      </section>
+    </main>
+
+    <footer>© 2026 PemudaSederhanaVideo</footer>
   </div>
-  
-  <div class="box">
-    <h3>Upload Video</h3>
-    <p>Pilih video yang ingin kamu unggah.</p>
-
-    <input type="file" id="videoFile" accept="video/*">
-    <br>
-<input
-  type="text"
-  id="videoTitle"
-  placeholder="Masukkan judul video..."
-  style="width:90%;"
->
-<br>
-<textarea
-  id="videoDescription"
-  placeholder="Masukkan deskripsi video..."
-  style="width:90%;padding:12px;border-radius:8px;"
-></textarea>
-<br>
-<select id="videoCategory" style="width:90%;padding:12px;border-radius:8px;">
-  <option value="hiburan">Hiburan</option>
-  <option value="musik">Musik</option>
-  <option value="edukasi">Edukasi</option>
-  <option value="lainnya">Lainnya</option>
-</select>
-    <br>
-    <button id="uploadBtn" onclick="uploadVideo()">
-      UPLOAD VIDEO
-    </button>
-
-    <p id="status"></p>
-  </div>
-
-  <div class="box">
-  <h3>Daftar Video</h3>
-
-  <select id="sortVideos" onchange="sortVideoList()" style="width:90%;padding:12px;border-radius:8px;">
-    <option value="terbaru">Video Terbaru</option>
-    <option value="terpopuler">Video Terpopuler</option>
-  </select>
-
-  <div id="videoList"></div>
-
-  <video id="videoPlayer" controls
-    style="width:100%;display:none;border-radius:10px;">
-  </video>
 </div>
-</main>
 
-<footer>© 2026 PemudaSederhanaVideo</footer>
 <script>
 const API_URL = "https://pemudadesa-video.mentahanepep89.workers.dev";
  
@@ -251,7 +508,7 @@ document.getElementById("videoTitle").value = "";
 document.getElementById("videoDescription").value = "";
 
 await loadVideos();
-filterVideos(); 
+
   } catch (error) {
     status.textContent = "Gagal: " + error.message;
   }
@@ -259,6 +516,7 @@ filterVideos();
   button.disabled = false;
 }
  
+
 async function loadVideos() {
   const container = document.getElementById("videoList");
 
@@ -271,7 +529,10 @@ async function loadVideos() {
     }
 
     container.innerHTML = "";
-document.getElementById("totalVideos").textContent = result.videos.length;
+
+    document.getElementById("totalVideos").textContent = result.videos.length;
+    document.getElementById("sidebarTotal").textContent = result.videos.length;
+
     if (result.videos.length === 0) {
       container.textContent = "Belum ada video.";
       return;
@@ -279,138 +540,149 @@ document.getElementById("totalVideos").textContent = result.videos.length;
 
     const sortedVideos = [...result.videos];
 
-if (document.getElementById("sortVideos").value === "terpopuler") {
-  sortedVideos.sort((a, b) => (b.views || 0) - (a.views || 0));
-}
-
-sortedVideos.forEach(video => {
-      const box = document.createElement("div");
-      box.className = "box";
-box.dataset.category = video.category || "lainnya";
-      
-      const title = document.createElement("h3");
-      title.textContent = video.title || "Video terbaru";
-const description = document.createElement("p");
-description.textContent = video.description || "";
-      const detailButton = document.createElement("button");
-detailButton.textContent = "Lihat Detail";
-
-detailButton.onclick = () => {
-  alert(
-    "Judul: " + (video.title || "Video terbaru") +
-    "\n\nDeskripsi: " + (video.description || "Tidak ada deskripsi") +
-    "\n\nViews: " + (video.views || 0)
-  );
-};
-  const likeButton = document.createElement("button");
-likeButton.textContent = "❤️ Like (" + (video.likes || 0) + ")";
-
-likeButton.onclick = async () => {
-  likeButton.disabled = true;
-
-  try {
-    const response = await fetch(API_URL + "/like", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        public_id: video.public_id
-      })
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || result.status !== "success") {
-      throw new Error(result.message || "Like gagal");
+    if (document.getElementById("sortVideos").value === "terpopuler") {
+      sortedVideos.sort((a, b) => (b.views || 0) - (a.views || 0));
     }
 
-    likeButton.textContent = "❤️ Like (" + result.likes + ")";
-  } catch (error) {
-    alert("Gagal Like: " + error.message);
-  } finally {
-    likeButton.disabled = false;
-  }
-};
+    sortedVideos.forEach(video => {
+      const box = document.createElement("div");
+      box.className = "box";
+      box.dataset.category = video.category || "lainnya";
+
+      const title = document.createElement("h3");
+      title.textContent = video.title || "Video terbaru";
+
+      const description = document.createElement("p");
+      description.textContent = video.description || "";
+
+      const detailButton = document.createElement("button");
+      detailButton.textContent = "Lihat Detail";
+
+      detailButton.onclick = () => {
+        alert(
+          "Judul: " + (video.title || "Video terbaru") +
+          "\n\nDeskripsi: " + (video.description || "Tidak ada deskripsi") +
+          "\n\nViews: " + (video.views || 0)
+        );
+      };
+
+      const likeButton = document.createElement("button");
+      likeButton.textContent = "❤️ Like (" + (video.likes || 0) + ")";
+
+      likeButton.onclick = async () => {
+        likeButton.disabled = true;
+
+        try {
+          const response = await fetch(API_URL + "/like", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              public_id: video.public_id
+            })
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || result.status !== "success") {
+            throw new Error(result.message || "Like gagal");
+          }
+
+          likeButton.textContent = "❤️ Like (" + result.likes + ")";
+        } catch (error) {
+          alert("Gagal Like: " + error.message);
+        } finally {
+          likeButton.disabled = false;
+        }
+      };
+
       const player = document.createElement("video");
       player.src = video.video_url;
       player.poster = video.thumbnail_url || video.video_url.replace("/upload/", "/upload/so_2/").replace(/\.[^/.]+$/, ".jpg");
       player.controls = true;
       player.style.width = "100%";
-const viewsText = document.createElement("p");
-viewsText.textContent = "👁️ " + (video.views || 0) + " views";
 
-let viewCounted = false;
+      const viewsText = document.createElement("p");
+      viewsText.textContent = "👁️ " + (video.views || 0) + " views";
 
-player.addEventListener("play", async () => {
-  if (viewCounted) return;
-  viewCounted = true;
+      let viewCounted = false;
 
-  try {
-    const viewResponse = await fetch(API_URL + "/view", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        public_id: video.public_id
-      })
-    });
+      player.addEventListener("play", async () => {
+        if (viewCounted) return;
+        viewCounted = true;
 
-    const viewResult = await viewResponse.json();
+        try {
+          const viewResponse = await fetch(API_URL + "/view", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              public_id: video.public_id
+            })
+          });
 
-    if (viewResponse.ok && viewResult.status === "success") {
-      viewsText.textContent = "👁️ " + viewResult.views + " views";
-    } else {
-      viewCounted = false;
-    }
-  } catch (error) {
-    viewCounted = false;
-  }
-});
+          const viewResult = await viewResponse.json();
+
+          if (viewResponse.ok && viewResult.status === "success") {
+            viewsText.textContent = "👁️ " + viewResult.views + " views";
+          } else {
+            viewCounted = false;
+          }
+        } catch (error) {
+          viewCounted = false;
+        }
+      });
+
       box.appendChild(title);
       box.appendChild(description);
       box.appendChild(detailButton);
       box.appendChild(likeButton);
       box.appendChild(viewsText);
       box.appendChild(player);
+
       const deleteButton = document.createElement("button");
-deleteButton.textContent = "Hapus Video";
-deleteButton.onclick = async () => {
-  const password = prompt("Masukkan password admin:");
-  if (!password) return;
+      deleteButton.textContent = "Hapus Video";
 
-  if (!confirm("Yakin ingin menghapus video ini?")) return;
+      deleteButton.onclick = async () => {
+        const password = prompt("Masukkan password admin:");
+        if (!password) return;
 
-  try {
-    const response = await fetch(API_URL + "/delete", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Admin-Password": password
-      },
-      body: JSON.stringify({ public_id: video.public_id })
-    });
+        if (!confirm("Yakin ingin menghapus video ini?")) return;
 
-    const result = await response.json();
+        try {
+          const response = await fetch(API_URL + "/delete", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Password": password
+            },
+            body: JSON.stringify({ public_id: video.public_id })
+          });
 
-    if (!response.ok) throw new Error(result.message);
+          const result = await response.json();
 
-    alert("Video berhasil dihapus!");
-    loadVideos();
-  } catch (error) {
-    alert("Gagal menghapus: " + error.message);
-  }
-};
+          if (!response.ok) throw new Error(result.message);
 
-box.appendChild(deleteButton);
+          alert("Video berhasil dihapus!");
+          loadVideos();
+        } catch (error) {
+          alert("Gagal menghapus: " + error.message);
+        }
+      };
+
+      box.appendChild(deleteButton);
       container.appendChild(box);
     });
 
   } catch (error) {
     container.textContent = "Gagal memuat video: " + error.message;
   }
+
+  filterVideos();
 }
+
 
 loadVideos();
   function filterVideos() {
