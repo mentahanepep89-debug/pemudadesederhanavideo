@@ -577,7 +577,8 @@ sortedVideos.forEach(video => {
   const box = document.createElement("div");    
   box.className = "box";    
   box.dataset.category = video.category || "lainnya";    
-
+  box.dataset.publicId = video.public_id || "";
+  
   const title = document.createElement("h3");    
   title.textContent = video.title || "Video terbaru";    
 
@@ -699,17 +700,66 @@ sortedVideos.forEach(video => {
     } catch (error) {    
       alert("Gagal menghapus: " + error.message);    
     }    
-  };    
+  };  
+  
+  box.appendChild(deleteButton);
 
-  box.appendChild(deleteButton);    
-  container.appendChild(box);    
+// Tombol salin link
+const shareButton = document.createElement("button");
+shareButton.textContent = "🔗 Salin Link";
+
+shareButton.onclick = async () => {
+  const link = window.location.origin +
+    window.location.pathname +
+    "?v=" + encodeURIComponent(video.public_id);
+
+  try {
+    await navigator.clipboard.writeText(link);
+    alert("Link berhasil disalin!\n\n" + link);
+  } catch (error) {
+    prompt("Salin link video ini:", link);
+  }
+};
+
+box.appendChild(shareButton);
+container.appendChild(box);
 });
 
 } catch (error) {
 container.textContent = "Gagal memuat video: " + error.message;
 }
-
+  
 filterVideos();
+showSharedVideo();
+}
+
+function showSharedVideo() {
+  const params = new URLSearchParams(window.location.search);
+  const videoId = params.get("v");
+
+  if (!videoId) return;
+
+  const boxes = document.querySelectorAll("#videoList .box");
+  let found = false;
+
+  boxes.forEach(box => {
+    const match = box.dataset.publicId === videoId;
+
+    box.style.display = match ? "" : "none";
+
+    if (match) {
+      found = true;
+      box.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  });
+
+  if (!found) {
+    document.getElementById("videoList").textContent =
+      "Video tidak ditemukan atau sudah dihapus.";
+  }
 }
 
 loadVideos();
