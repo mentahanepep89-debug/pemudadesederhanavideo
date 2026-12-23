@@ -411,6 +411,10 @@ padding: 15px;
 }
 
 /* HALAMAN TONTON VIDEO */
+body.watch-mode {
+  background: #000;
+}
+
 body.watch-mode .sidebar,
 body.watch-mode .topbar,
 body.watch-mode .hero,
@@ -424,12 +428,13 @@ body.watch-mode footer {
 
 body.watch-mode .content {
   width: 100%;
-  margin-left: 0;
+  margin: 0;
 }
 
 body.watch-mode main {
-  max-width: 900px;
+  max-width: 1000px;
   padding: 20px;
+  margin: auto;
 }
 
 body.watch-mode #videoList {
@@ -437,43 +442,62 @@ body.watch-mode #videoList {
 }
 
 body.watch-mode #videoList .box {
-  max-width: 850px;
-  margin: 20px auto;
-}
-/* TAMPILAN KHUSUS HALAMAN TONTON */
-body.watch-mode #videoList .box {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0;
   background: transparent;
   border: none;
-  padding: 0;
   text-align: left;
 }
 
 body.watch-mode #videoList .box h3 {
-  font-size: 22px;
   color: white;
-  margin-top: 18px;
+  font-size: 22px;
+  margin-top: 20px;
 }
 
 body.watch-mode #videoList .box p {
-  color: #8b949e;
+  color: #aaa;
 }
 
 body.watch-mode #videoList video {
   width: 100%;
-  max-height: 75vh;
+  max-height: 80vh;
   background: #000;
-  border-radius: 12px;
+  border-radius: 10px;
+  display: block;
 }
-.watch-share-button {
-  display: none;
-}
+
 body.watch-mode #videoList button {
   display: none;
 }
-  body.watch-mode #videoList .watch-share-button {
+
+.watch-share-button {
+  display: none;
+}
+
+body.watch-mode #videoList .watch-share-button {
   display: inline-block;
   background: #238636;
   margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  body.watch-mode main {
+    padding: 10px;
+  }
+
+  body.watch-mode #videoList .box {
+    margin: 10px auto;
+  }
+
+  body.watch-mode #videoList .box h3 {
+    font-size: 19px;
+  }
+
+  body.watch-mode #videoList video {
+    max-height: 80vh;
+  }
 }
 </style>
 
