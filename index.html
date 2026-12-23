@@ -464,9 +464,16 @@ body.watch-mode #videoList video {
   background: #000;
   border-radius: 12px;
 }
-
+.watch-share-button {
+  display: none;
+}
 body.watch-mode #videoList button {
   display: none;
+}
+  body.watch-mode #videoList .watch-share-button {
+  display: inline-block;
+  background: #238636;
+  margin-top: 15px;
 }
 </style>
 
@@ -786,6 +793,30 @@ shareButton.onclick = async () => {
 };
 
 box.appendChild(shareButton);
+
+// Tombol bagikan khusus halaman tontonan
+const watchShareButton = document.createElement("button");
+watchShareButton.textContent = "🔗 Bagikan Video";
+watchShareButton.className = "watch-share-button";
+
+watchShareButton.onclick = async () => {
+  const link = window.location.href;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "PemudaSederhanaVideo",
+        url: link
+      });
+    } catch (error) {
+      // Pengguna membatalkan menu bagikan
+    }
+  } else {
+    prompt("Salin link video:", link);
+  }
+};
+
+box.appendChild(watchShareButton);
 container.appendChild(box);
 });
 
