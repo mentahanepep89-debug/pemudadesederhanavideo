@@ -404,6 +404,43 @@ padding: 15px;
     grid-template-columns: 1fr !important;
   }
 }
+  @media (max-width: 1000px) {
+  #videoList {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* HALAMAN TONTON VIDEO */
+body.watch-mode .sidebar,
+body.watch-mode .topbar,
+body.watch-mode .hero,
+body.watch-mode .stats,
+body.watch-mode #upload,
+body.watch-mode #kategori,
+body.watch-mode .video-heading,
+body.watch-mode footer {
+  display: none !important;
+}
+
+body.watch-mode .content {
+  width: 100%;
+  margin-left: 0;
+}
+
+body.watch-mode main {
+  max-width: 900px;
+  padding: 20px;
+}
+
+body.watch-mode #videoList {
+  display: block;
+}
+
+body.watch-mode #videoList .box {
+  max-width: 850px;
+  margin: 20px auto;
+}
+
 </style>
 
 </head>    
@@ -738,7 +775,7 @@ function showSharedVideo() {
   const videoId = params.get("v");
 
   if (!videoId) return;
-
+  document.body.classList.add("watch-mode");
   const boxes = document.querySelectorAll("#videoList .box");
   let found = false;
 
